@@ -4,6 +4,14 @@ import { db } from "../firebase";
 import { collection, getDocs, query, where, limit } from "firebase/firestore";
 import "./Home.css";
 
+// Import images properly for Vite build
+import owner1 from "../assets/owner1.png";
+import owner2 from "../assets/owner2.png";
+import owner3 from "../assets/owner3.png";
+import user1 from "../assets/user1.png";
+import user2 from "../assets/user2.png";
+import user3 from "../assets/user3.png";
+
 function Home() {
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState('owner');
@@ -19,7 +27,6 @@ function Home() {
     try {
       setLoading(true);
       
-      // Fetch only available rooms (limit 3)
       const roomsQuery = query(
         collection(db, "rooms"),
         where("status", "==", "available"),
@@ -31,7 +38,6 @@ function Home() {
         ...doc.data()
       }));
       
-      // Fetch only open restaurants (limit 3)
       const foodsQuery = query(
         collection(db, "foods"),
         where("status", "==", "open"),
@@ -53,16 +59,15 @@ function Home() {
   };
 
   const steps = activeTab === 'owner' ? [
-    { num: "01", title: "Create Profile", desc: "Sign up as an owner & set up your business profile.", img: "./src/assets/owner1.png" },
-    { num: "02", title: "Post Your Listing", desc: "Upload photos & videos of your room or food menu.", img: "./src/assets/owner2.png" },
-    { num: "03", title: "Reach Community", desc: "Manage inquiries from the dashboard & close deals.", img: "./src/assets/owner3.png" }
+    { num: "01", title: "Create Profile", desc: "Sign up as an owner & set up your business profile.", img: owner1 },
+    { num: "02", title: "Post Your Listing", desc: "Upload photos & videos of your room or food menu.", img: owner2 },
+    { num: "03", title: "Reach Community", desc: "Manage inquiries from the dashboard & close deals.", img: owner3 }
   ] : [
-    { num: "01", title: "Explore Listings", desc: "Browse verified homes & authentic Burmese food.", img: "./src/assets/user1.png" },
-    { num: "02", title: "Direct Contact", desc: "Connect with owners instantly via WhatsApp or Call.", img: "./src/assets/user2.png" },
-    { num: "03", title: "Secure Your Deal", desc: "Schedule viewings & enjoy your new home or meal.", img: "./src/assets/user3.png" }
+    { num: "01", title: "Explore Listings", desc: "Browse verified homes & authentic Burmese food.", img: user1 },
+    { num: "02", title: "Direct Contact", desc: "Connect with owners instantly via WhatsApp or Call.", img: user2 },
+    { num: "03", title: "Secure Your Deal", desc: "Schedule viewings & enjoy your new home or meal.", img: user3 }
   ];
 
-  // Get amenities display (first 3 only)
   const getAmenitiesDisplay = (amenities) => {
     if (!amenities || amenities.length === 0) return null;
     return amenities.slice(0, 3).map((amenity, idx) => (
