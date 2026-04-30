@@ -1,0 +1,480 @@
+.dmar-nav {
+    background: #fcf4e8b9;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 20px #e6903579;
+    border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    transition: all 0.3s ease;
+}
+
+.nav-container { 
+    margin: 0 auto;
+    padding: 0.9rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 2rem;
+}
+
+.nav-brand {
+    display: flex;
+    align-items: baseline;
+}
+
+.brand-name {
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+    cursor: pointer;
+    font-family: "SubTitle";
+    color: black;
+}
+
+.brand-name span {
+    background: linear-gradient(125deg, #E1901D, #E7A64A);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent; 
+}   
+
+/* Desktop Navigation Links */
+.nav-links {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1.125rem;
+    color: black;
+    padding: 0.5rem 0;
+    transition: all 0.2s ease;
+    position: relative;
+    letter-spacing: -0.2px;
+    cursor: pointer;
+}
+
+.nav-links li a:hover {
+    color: #E1901D;
+}
+
+/* Active link indicator */
+.nav-links li a.active {
+    color: #E1901D;
+    font-weight: 600;
+}
+
+.nav-links li a.active::after {
+    content: '';
+    position: absolute;
+    bottom: 2px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: #E1901D;
+    border-radius: 4px;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        width: 0;
+        opacity: 0;
+    }
+    to {
+        width: 100%;
+        opacity: 1;
+    }
+}
+
+/* Right side actions (Owner Dashboard + Log Out) */
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.dashboard-btn {
+    background: #FFFDF5;
+    border: 1px solid #E1901D;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: black;
+    cursor: pointer;
+    padding: 1rem 1.75rem;
+    border-radius: 10px;
+    transition: all 0.4s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}   
+
+.dashboard-btn:hover {
+    background: #e6edf4;
+    border: 1px solid black;
+    color: rgba(0, 0, 0, 0.664);
+}
+
+.logout-btn {
+    background: #E1901D;
+    border: 1px solid #E1901D;  
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: white;
+    cursor: pointer;
+    padding: 1rem 1.75rem;
+    border-radius: 10px;
+    transition: all 0.4s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: inherit;
+}
+
+.logout-btn:hover {
+    background: white;
+    border: 1px solid #E1901D;  
+    color: rgba(0, 0, 0, 0.664);
+}
+
+/* Mobile menu toggle button (hidden on desktop) */
+.mobile-menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.6rem;
+    cursor: pointer;
+    color: #2c3e50;
+    padding: 0.25rem;
+    transition: color 0.2s;
+}
+
+.mobile-menu-toggle:hover {
+    color: #1e5a8a;
+}
+
+/* Responsive Design */
+@media (max-width: 860px) {
+    .nav-container {
+        padding: 0.8rem 1.5rem;
+    }
+
+    .mobile-menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        gap: 0.75rem;
+        padding: 1rem 0 0.75rem 0;
+        border-top: 1px solid rgba(203, 213, 225, 0.5);
+        margin-top: 0.5rem;
+    }
+
+    .nav-links.mobile-open {
+        display: flex;
+    }
+
+    .nav-links li {
+        width: 100%;
+    }
+
+    .nav-links li a {
+        display: block;
+        padding: 0.6rem 0.5rem;
+        font-size: 1rem;
+    }
+
+    .nav-actions {
+        margin-left: auto;
+    }
+
+    .dashboard-btn,
+    .logout-btn {
+        padding: 0.4rem 0.9rem;
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 580px) {
+    .nav-container {
+        flex-wrap: wrap;
+    }
+
+    .nav-brand {
+        flex: 1;
+    }
+
+    .nav-actions {
+        gap: 0.5rem;
+    }
+
+    .dashboard-btn span,
+    .logout-btn span {
+        display: inline-block;
+        font-size: 0.85rem;
+    }
+
+    .dashboard-btn i,
+    .logout-btn i {
+        margin-right: 4px;
+    }
+}
+
+/* Smooth transition for mobile menu */
+.nav-links {
+    transition: all 0.2s ease;
+}
+
+/* Optional: Add loading state or animations */
+.dmar-nav {
+    animation: fadeInDown 0.5s ease;
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Add these styles for Login/Signup buttons */
+
+.login-nav-btn {
+    background: transparent;
+    border: 1.5px solid #E1901D;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #E1901D;
+    cursor: pointer;
+    padding: 0.7rem 1.5rem;
+    border-radius: 10px;
+    transition: all 0.4s;
+    font-family: inherit;
+}
+
+.login-nav-btn:hover {
+    background: #E1901D;
+    color: white;
+}
+
+.signup-nav-btn {
+    background: #E1901D;
+    border: 1.5px solid #E1901D;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: white;
+    cursor: pointer;
+    padding: 0.7rem 1.5rem;
+    border-radius: 10px;
+    transition: all 0.4s;
+    font-family: inherit;
+}
+
+.signup-nav-btn:hover {
+    background: transparent;
+    color: #E1901D;
+}
+
+/* Update existing dashboard-btn for better styling */
+.dashboard-btn {
+    background: #FFFDF5;
+    border: 1px solid #E1901D;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: black;
+    cursor: pointer;
+    padding: 0.7rem 1.5rem;
+    border-radius: 10px;
+    transition: all 0.4s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: inherit;
+}   
+
+.dashboard-btn:hover {
+    background: #e6edf4;
+    border: 1px solid black;
+    color: rgba(0, 0, 0, 0.664);
+}
+
+.logout-btn {
+    background: #E1901D;
+    border: 1px solid #E1901D;  
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: white;
+    cursor: pointer;
+    padding: 0.7rem 1.5rem;
+    border-radius: 10px;
+    transition: all 0.4s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: inherit;
+}
+
+.logout-btn:hover {
+    background: white;
+    border: 1px solid #E1901D;  
+    color: rgba(0, 0, 0, 0.664);
+}
+
+/* Responsive adjustments for new buttons */
+@media (max-width: 860px) {
+    .login-nav-btn,
+    .signup-nav-btn,
+    .dashboard-btn,
+    .logout-btn {
+        padding: 0.4rem 1rem;
+        font-size: 0.85rem;
+    }
+}
+
+/* Dashboard Button Wrapper */
+.dashboard-wrapper {
+    position: relative;
+}
+
+/* Notification Badge */
+.notification-badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: #dc3545;
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 50%;
+    min-width: 18px;
+    text-align: center;
+    animation: pulse 1.5s infinite;
+    box-shadow: 0 0 0 2px white;
+}
+
+/* Pulse Animation for New Notifications */
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.4);
+    }
+    70% {
+        transform: scale(1.1);
+        box-shadow: 0 0 0 8px rgba(220, 53, 69, 0);
+    }
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(220, 53, 69, 0);
+    }
+}
+
+/* Optional: Tooltip on hover */
+.dashboard-btn {
+    position: relative;
+}
+
+.dashboard-btn:hover .notification-badge {
+    animation: none;
+}
+
+/* Responsive adjustments */
+@media (max-width: 860px) {
+    .notification-badge {
+        top: -4px;
+        right: -4px;
+        font-size: 8px;
+        padding: 1px 4px;
+        min-width: 14px;
+    }
+    
+    .dashboard-btn {
+        position: relative;
+    }
+}
+
+/* Add these styles to your existing nav.css */
+
+/* Notification Badge Animation for Users */
+.notification-badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: #dc3545;
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 50%;
+    min-width: 18px;
+    text-align: center;
+    animation: pulse 1.5s infinite;
+    box-shadow: 0 0 0 2px white;
+}
+
+/* Different color for user notifications (optional) */
+.user-role .notification-badge {
+    background: #28a745;
+}
+
+/* Pulse Animation for New Notifications */
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.4);
+    }
+    70% {
+        transform: scale(1.1);
+        box-shadow: 0 0 0 8px rgba(220, 53, 69, 0);
+    }
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(220, 53, 69, 0);
+    }
+}
+
+/* Dashboard Button Wrapper */
+.dashboard-wrapper {
+    position: relative;
+}
+
+/* Optional: Tooltip on hover */
+.dashboard-btn {
+    position: relative;
+}
+
+.dashboard-btn:hover .notification-badge {
+    animation: none;
+}
+
+/* Responsive adjustments */
+@media (max-width: 860px) {
+    .notification-badge {
+        top: -4px;
+        right: -4px;
+        font-size: 8px;
+        padding: 1px 4px;
+        min-width: 14px;
+    }
+    
+    .dashboard-btn {
+        position: relative;
+    }
+}

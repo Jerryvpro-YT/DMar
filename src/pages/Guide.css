@@ -1,0 +1,389 @@
+/* GUIDE COMPONENT - Unique Class Names */
+.guide-how-it-works {
+  background-color: #F4F2EB;
+  padding: 80px 20px;
+  text-align: center;
+  font-family: 'Georgia', serif;
+}
+
+.guide-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.guide-heading {
+  font-size: 3rem;
+  font-weight: 800;
+  color: #000000;
+  letter-spacing: 2px;
+  margin-bottom: 1.5rem;
+  text-transform: uppercase;
+}
+
+.guide-subtext {
+  font-family: 'Arial', sans-serif;
+  font-size: 1.1rem;
+  color: #1a1a1a;
+  line-height: 1.6;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Step Sections */
+.guide-step-section {
+  background-color: #F4F2EB;
+  padding: 0px 80px;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 7%;
+}
+
+.guide-step-container {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 80px;
+  height: 400px;
+}
+
+.guide-contwo {
+  flex-direction: row-reverse;
+}
+
+.guide-numtwo, .guide-titletwo, .guide-destwo {
+  text-align: right;
+}
+
+.guide-step-image {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+/* SVG styling for guide steps */
+.guide-step-image svg {
+  max-width: 100%;
+  height: auto;
+  transition: transform 0.3s ease;
+}
+
+.guide-step-image svg:hover {
+  transform: scale(1.05);
+}
+
+@media (max-width: 992px) {
+  .guide-step-image svg {
+    max-width: 250px;
+  }
+}
+
+.guide-step-content {
+  flex: 1;
+  text-align: left;
+}
+
+.guide-step-number {
+  display: block;
+  font-family: 'Georgia', serif;
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: #e19526;
+  margin-bottom: 1rem;
+}
+
+.guide-step-title {
+  font-family: 'Georgia', serif;
+  font-size: 2.2rem;
+  color: #001f3f;
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+}
+
+.guide-step-description {
+  font-family: 'Arial', sans-serif;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: #555555;
+}
+
+/* Safety First Section */
+.guide-safety-wrapper {
+  padding: 60px 80px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.guide-safety-card {
+  background-color: #ffffff;
+  width: 100%;
+  max-width: 900px;
+  padding: 40px 60px;
+  border-radius: 12px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+  text-align: center;
+}
+
+.guide-safety-title {
+  font-family: 'Georgia', serif;
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #001f3f;
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+}
+
+.guide-safety-subtitle {
+  font-family: 'Arial', sans-serif;
+  color: #334155;
+  font-size: 1rem;
+  margin-bottom: 40px;
+}
+
+.guide-checklist {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+}
+
+.guide-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 18px;
+  font-family: 'Arial', sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #1a1a1a;
+}
+
+.guide-check-icon {
+  font-weight: bold;
+  font-size: 1.1rem;
+  color: #000000;
+  padding-top: 2px;
+}
+
+.guide-checklist p {
+  margin: 0;
+}
+
+.guide-checklist strong {
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+/* FAQ Section */
+.guide-faq-section {
+  padding: 80px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.guide-faq-main-title {
+  font-family: 'Georgia', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #001f3f;
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.guide-faq-container {
+  width: 100%;
+  max-width: 800px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.guide-faq-item {
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: 22px 30px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.guide-faq-item:hover {
+  transform: translateY(-2px);
+}
+
+.guide-faq-question {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'Arial', sans-serif;
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: #001f3f;
+  cursor: pointer;
+}
+
+.guide-arrow {
+  font-size: 0.8rem;
+  color: #333;
+  font-weight: bold;
+  display: inline-block;
+  margin-left: 10px;
+  transition: transform 0.3s ease;
+}
+
+.guide-arrow.guide-rotate {
+  transform: rotate(180deg);
+}
+
+.guide-faq-answer {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+
+.guide-faq-answer.guide-open {
+  max-height: 500px;
+  opacity: 1;
+  padding: 10px 0;
+}
+
+/* Support Section */
+.guide-support-cta {
+  padding: 100px 20px;
+  text-align: center;
+}
+
+.guide-support-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+}
+
+.guide-support-title {
+  font-family: 'Georgia', serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #000000;
+  margin: 0;
+}
+
+.guide-support-button {
+  background-color: transparent;
+  border: 1.5px solid #000000;
+  border-radius: 12px;
+  padding: 14px 45px;
+  font-family: 'Arial', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #000000;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.guide-support-button:hover {
+  background: #0d1b2a;
+  color: white;
+}
+
+/* Loading Spinner for Guide */
+.guide-loading {
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: #f9f3e6;
+}
+
+.guide-loading .loading-spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid #e0d8c8;
+  border-top-color: #e19526;
+  border-radius: 50%;
+  animation: guide-spin 0.8s linear infinite;
+}
+
+@keyframes guide-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.guide-loading p {
+  margin-top: 15px;
+  color: #555555;
+  font-size: 1rem;
+}
+
+/* Mobile Responsive */
+@media (max-width: 992px) {
+  .guide-step-section {
+    padding: 40px 20px;
+  }
+
+  .guide-step-container, 
+  .guide-step-container.guide-contwo {
+    flex-direction: column;
+    height: auto;
+    gap: 30px;
+  }
+
+  .guide-step-content,
+  .guide-numtwo, 
+  .guide-titletwo, 
+  .guide-destwo {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .guide-step-title {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+  }
+
+  .guide-step-number {
+    font-size: 2rem;
+  }
+
+  .guide-step-image img {
+    max-width: 300px;
+  }
+
+  .guide-faq-main-title {
+    font-size: 1.6rem;
+  }
+  
+  .guide-faq-item {
+    padding: 18px 20px;
+  }
+  
+  .guide-faq-question {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .guide-heading {
+    font-size: 2.2rem;
+  }
+  
+  .guide-how-it-works {
+    padding: 50px 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .guide-safety-card {
+    padding: 30px 20px;
+  }
+  
+  .guide-safety-title {
+    font-size: 1.5rem;
+  }
+}
